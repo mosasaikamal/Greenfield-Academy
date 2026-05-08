@@ -1,0 +1,899 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Greenfield Academy - School Website</title>
+    
+    <style>
+        /* ========================
+           GENERAL STYLING
+           ======================== */
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Arial', sans-serif;
+            line-height: 1.6;
+            color: #333;
+        }
+
+        /* ========================
+           HEADER & NAVIGATION
+           ======================== */
+        header {
+            background-color: #003d99;
+            color: rgb(242, 240, 240);
+            padding: 1rem 0;
+            position: sticky;
+            top: 0;
+            box-shadow: 0 2px 5px rgba(0, 0, 0, 0.1);
+            z-index: 100;
+        }
+
+        .header-container {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 0 1rem;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        .school-name {
+            font-size: 1.8rem;
+            font-weight: bold;
+        }
+
+        /* Navigation Menu */
+        nav ul {
+            display: flex;
+            list-style: none;
+            gap: 2rem;
+        }
+
+        nav a {
+            color: white;
+            text-decoration: none;
+            font-weight: 500;
+            transition: color 0.3s ease;
+        }
+
+        nav a:hover {
+            color: #ffd700;
+        }
+
+        /* Mobile Menu Toggle Button */
+        .menu-toggle {
+            display: none;
+            background: none;
+            border: none;
+            color: rgb(163, 16, 16);
+            font-size: 1.5rem;
+            cursor: pointer;
+        }
+
+        /* ========================
+           MAIN CONTENT AREA
+           ======================== */
+        main {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 0 1rem;
+        }
+
+        section {
+            padding: 3rem 0;
+            min-height: 600px;
+            display: none;
+        }
+
+        section.active {
+            display: block;
+        }
+
+        /* ========================
+           HOME SECTION
+           ======================== */
+        #home {
+            background-image: url('./banner.jpg.png');
+            background-repeat: no-repeat;
+            background-size: cover;
+            background-position: center;
+            color: rgb(15, 1, 1);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            text-align: center;
+            min-height: 100vh;
+        }
+
+        .home-content {
+            animation: fadeIn 1s ease-in;
+        }
+
+        .home-content h1 {
+            font-size: 3rem;
+            margin-bottom: 1rem;
+        }
+
+        .home-content p {
+            font-size: 1.3rem;
+            margin-bottom: 2rem;
+        }
+
+        .welcome-btn {
+            background-color: #e7e718;
+            color: #003d99;
+            padding: 0.8rem 2rem;
+            font-size: 1rem;
+            border: none;
+            border-radius: 5px;
+            cursor: pointer;
+            font-weight: bold;
+            transition: all 0.3s ease;
+        }
+
+        .welcome-btn:hover {
+            background-color: #ffed4e;
+            transform: scale(1.05);
+        }
+
+        @keyframes fadeIn {
+            from {
+                opacity: 0;
+                transform: translateY(20px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        /* ========================
+           ABOUT SECTION
+           ======================== */
+        #about {
+            background-color: #f9f9f9;
+        }
+
+        #about h2,
+        #courses h2,
+        #contact h2 {
+            font-size: 2.5rem;
+            color: #003d99;
+            margin-bottom: 1.5rem;
+            text-align: center;
+        }
+
+        .about-content {
+            background: white;
+            padding: 2rem;
+            border-radius: 10px;
+            box-shadow: 0 2px 10px rgba(0, 0, 0, 0.1);
+            line-height: 1.8;
+        }
+
+        .about-content p {
+            margin-bottom: 1rem;
+            text-align: justify;
+        }
+
+        /* ========================
+           COURSES SECTION
+           ======================== */
+        #courses {
+            background-color: white;
+        }
+
+        .courses-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 2rem;
+            margin-top: 2rem;
+        }
+
+        .course-card {
+            background: linear-gradient(135deg, #0066cc, #003d99);
+            color: white;
+            padding: 2rem;
+            border-radius: 10px;
+            text-align: center;
+            box-shadow: 0 4px 15px rgba(0, 61, 153, 0.2);
+            transition: transform 0.3s ease, box-shadow 0.3s ease;
+        }
+
+        .course-card:hover {
+            transform: translateY(-10px);
+            box-shadow: 0 8px 25px rgba(0, 61, 153, 0.4);
+        }
+
+        .course-card h3 {
+            font-size: 1.5rem;
+            margin-bottom: 0.5rem;
+        }
+
+        .course-card p {
+            font-size: 0.95rem;
+            line-height: 1.6;
+        }
+
+        /* ========================
+           CONTACT SECTION
+           ======================== */
+        #contact {
+            background-color: #f9f9f9;
+        }
+
+        .contact-container {
+            max-width: 600px;
+            margin: 0 auto;
+            background: white;
+            padding: 2rem;
+            border-radius: 10px;
+            box-shadow: 0 2px 10px rgba(0, 0, 0, 0.1);
+        }
+
+        .form-group {
+            margin-bottom: 1.5rem;
+        }
+
+        .form-group label {
+            display: block;
+            margin-bottom: 0.5rem;
+            font-weight: bold;
+            color: #003d99;
+        }
+
+        .form-group input,
+        .form-group textarea {
+            width: 100%;
+            padding: 0.8rem;
+            border: 2px solid #ddd;
+            border-radius: 5px;
+            font-size: 1rem;
+            font-family: Arial, sans-serif;
+            transition: border-color 0.3s ease;
+        }
+
+        .form-group input:focus,
+        .form-group textarea:focus {
+            outline: none;
+            border-color: #003d99;
+            box-shadow: 0 0 5px rgba(0, 61, 153, 0.3);
+        }
+
+        .form-group textarea {
+            resize: vertical;
+            min-height: 120px;
+        }
+
+        .submit-btn {
+            background-color: #003d99;
+            color: white;
+            padding: 0.8rem 2rem;
+            font-size: 1rem;
+            border: none;
+            border-radius: 5px;
+            cursor: pointer;
+            font-weight: bold;
+            width: 100%;
+            transition: all 0.3s ease;
+        }
+
+        .submit-btn:hover {
+            background-color: #0066cc;
+            transform: scale(1.02);
+        }
+
+        .error-message {
+            color: #d32f2f;
+            font-size: 0.9rem;
+            margin-top: 0.3rem;
+            display: none;
+        }
+
+        .success-message {
+            background-color: #4caf50;
+            color: white;
+            padding: 1rem;
+            border-radius: 5px;
+            margin-bottom: 1rem;
+            display: none;
+            text-align: center;
+        }
+
+        /* ========================
+           FOOTER
+           ======================== */
+        footer {
+            background-color: #003d99;
+            color: white;
+            text-align: center;
+            padding: 2rem 0;
+            margin-top: 3rem;
+        }
+
+        /* ========================
+           RESPONSIVE DESIGN
+           ======================== */
+        @media (max-width: 768px) {
+            .menu-toggle {
+                display: block;
+            }
+
+            nav ul {
+                display: none;
+                flex-direction: column;
+                gap: 0.5rem;
+            }
+
+            nav ul.show {
+                display: flex;
+            }
+
+            .header-container {
+                flex-direction: column;
+                gap: 1rem;
+            }
+
+            .school-name {
+                font-size: 1.4rem;
+            }
+
+            nav a {
+                padding: 0.5rem;
+                display: block;
+            }
+
+            .home-content h1 {
+                font-size: 2rem;
+            }
+
+            .home-content p {
+                font-size: 1rem;
+            }
+
+            #about,
+            #courses,
+            #contact {
+                min-height: auto;
+                padding: 2rem 0;
+            }
+
+            #about h2,
+            #courses h2,
+            #contact h2 {
+                font-size: 1.8rem;
+            }
+
+            .courses-grid {
+                grid-template-columns: 1fr;
+            }
+
+            section {
+                min-height: auto;
+            }
+        }
+
+        @media (max-width: 480px) {
+            .school-name {
+                font-size: 1.2rem;
+            }
+
+            .home-content h1 {
+                font-size: 1.5rem;
+            }
+
+            .home-content p {
+                font-size: 0.9rem;
+            }
+
+            nav a {
+                font-size: 0.9rem;
+            }
+        }
+    </style>
+</head>
+<body>
+    <!-- ========================================
+         HEADER & NAVIGATION
+         ======================================== -->
+    <header>
+        <div class="header-container">
+            <div class="school-name">🎓 Greenfield Academy</div>
+            <button class="menu-toggle" id="menuToggle">☰</button>
+            <nav>
+                <ul id="navMenu">
+                    <li><a href="#" onclick="showSection('home')">Home</a></li>
+                    <li><a href="#" onclick="showSection('about')">About</a></li>
+                    <li><a href="#" onclick="showSection('courses')">Courses</a></li>
+                    <li><a href="#" onclick="showSection('contact')">Contact</a></li>
+                </ul>
+            </nav>
+        </div>
+    </header>
+
+    <!-- ========================================
+         MAIN CONTENT
+         ======================================== -->
+    <main>
+        <!-- HOME SECTION -->
+        <section id="home" class="active">
+            <div class="home-content">
+                <h1>Welcome to Greenfield Academy</h1>
+                <p>Your Gateway to Quality Education and Success</p>
+                <button class="welcome-btn" onclick="showWelcomeMessage()">
+                    Get Started
+                </button>
+            </div>
+        </section>
+
+        <!-- ABOUT SECTION -->
+        <section id="about">
+            <h2>About Us</h2>
+            <div class="about-content">
+                <p>
+                    Greenfield Academy is a leading educational institution dedicated to providing 
+                    high-quality education and fostering the development of well-rounded individuals. 
+                    With over 20 years of experience in the education sector, we have helped thousands 
+                    of students achieve their dreams and reach their full potential.
+                </p>
+                <p>
+                    Our mission is to create a nurturing environment where students can learn, grow, 
+                    and excel. We believe in combining traditional teaching methods with modern 
+                    technology to provide the best learning experience. Our experienced faculty and 
+                    state-of-the-art facilities ensure that every student receives personalized attention 
+                    and quality education.
+                </p>
+                <p>
+                    We are committed to developing critical thinking skills, creativity, and 
+                    confidence in our students. Whether it's academics, sports, or arts, we provide 
+                    comprehensive support to help students succeed in all areas of life.
+                </p>
+            </div>
+        </section>
+
+        <!-- COURSES SECTION -->
+        <section id="courses">
+            <h2>Our Courses</h2>
+            <div class="courses-grid">
+                <!-- Course 1 -->
+                <div class="course-card">
+                    <h3>📚 Mathematics</h3>
+                    <p>
+                        Master fundamental and advanced mathematical concepts. Build problem-solving 
+                        skills through interactive lessons and practice exercises.
+                    </p>
+                </div>
+
+                <!-- Course 2 -->
+                <div class="course-card">
+                    <h3>🌍 English Language</h3>
+                    <p>
+                        Improve reading, writing, and communication skills. Learn grammar, literature, 
+                        and creative writing in a supportive environment.
+                    </p>
+                </div>
+
+                <!-- Course 3 -->
+                <div class="course-card">
+                    <h3>🔬 Science</h3>
+                    <p>
+                        Explore the wonders of physics, chemistry, and biology. Hands-on experiments 
+                        and real-world applications make learning engaging and fun.
+                    </p>
+                </div>
+
+                <!-- Course 4 -->
+                <div class="course-card">
+                    <h3>💻 Computer Science</h3>
+                    <p>
+                        Learn programming, web development, and digital literacy. Prepare yourself for 
+                        the digital age with practical coding skills.
+                    </p>
+                </div>
+
+                <!-- Course 5 -->
+                <div class="course-card">
+                    <h3>🎨 Arts & Design</h3>
+                    <p>
+                        Express your creativity through visual arts and design. Develop artistic skills 
+                        and explore various art forms and mediums.
+                    </p>
+                </div>
+
+                <!-- Course 6 -->
+                <div class="course-card">
+                    <h3>⚽ Sports & Fitness</h3>
+                    <p>
+                        Build physical fitness and teamwork skills. Participate in various sports and 
+                        fitness activities to maintain a healthy lifestyle.
+                    </p>
+                </div>
+
+                <!-- Technology & Programming -->
+                <!-- Course 7 -->
+                <div class="course-card">
+                    <h3>🐍 Python for Beginners</h3>
+                    <p>
+                        Learn Python fundamentals, data types, loops, and functions from scratch. Perfect for beginners 
+                        looking to start their programming journey.
+                    </p>
+                </div>
+
+                <!-- Course 8 -->
+                <div class="course-card">
+                    <h3>🌐 Web Development Bootcamp</h3>
+                    <p>
+                        Master HTML, CSS, and JavaScript to build responsive websites. Create your portfolio and 
+                        launch your web development career.
+                    </p>
+                </div>
+
+                <!-- Course 9 -->
+                <div class="course-card">
+                    <h3>📊 Data Science & Machine Learning</h3>
+                    <p>
+                        Explore data analysis, visualization, and ML algorithms. Transform data into actionable insights 
+                        and predictions.
+                    </p>
+                </div>
+
+                <!-- Course 10 -->
+                <div class="course-card">
+                    <h3>🔒 Cybersecurity Essentials</h3>
+                    <p>
+                        Understand threats, firewalls, encryption, and ethical hacking basics. Protect systems and data 
+                        in the digital age.
+                    </p>
+                </div>
+
+                <!-- Business & Finance -->
+                <!-- Course 11 -->
+                <div class="course-card">
+                    <h3>📱 Digital Marketing Mastery</h3>
+                    <p>
+                        Learn SEO, social media, email marketing, and paid ads. Build powerful online campaigns that drive 
+                        results.
+                    </p>
+                </div>
+
+                <!-- Course 12 -->
+                <div class="course-card">
+                    <h3>💰 Financial Planning & Investing</h3>
+                    <p>
+                        Master budgeting, stocks, mutual funds, and retirement planning. Secure your financial future with 
+                        smart decisions.
+                    </p>
+                </div>
+
+                <!-- Course 13 -->
+                <div class="course-card">
+                    <h3>🚀 Entrepreneurship 101</h3>
+                    <p>
+                        Learn how to start, fund, and grow a business. Turn your ideas into a successful enterprise with 
+                        proven strategies.
+                    </p>
+                </div>
+
+                <!-- Course 14 -->
+                <div class="course-card">
+                    <h3>📋 Project Management (PMP Prep)</h3>
+                    <p>
+                        Master Agile, Scrum, and project lifecycle management. Lead teams and deliver projects on time and 
+                        within budget.
+                    </p>
+                </div>
+
+                <!-- Creative Arts -->
+                <!-- Course 15 -->
+                <div class="course-card">
+                    <h3>🎨 Graphic Design with Canva & Photoshop</h3>
+                    <p>
+                        Design logos, posters, and social media content. Create stunning visuals that capture attention and 
+                        tell your story.
+                    </p>
+                </div>
+
+                <!-- Course 16 -->
+                <div class="course-card">
+                    <h3>🎬 Video Editing & YouTube Growth</h3>
+                    <p>
+                        Learn video editing techniques and build a channel audience. Create engaging content that grows your 
+                        subscriber base.
+                    </p>
+                </div>
+
+                <!-- Course 17 -->
+                <div class="course-card">
+                    <h3>✍️ Creative Writing & Storytelling</h3>
+                    <p>
+                        Craft compelling narratives and content. Master the art of storytelling across different mediums and 
+                        genres.
+                    </p>
+                </div>
+
+                <!-- Personal Development -->
+                <!-- Course 18 -->
+                <div class="course-card">
+                    <h3>🎤 Public Speaking & Communication</h3>
+                    <p>
+                        Overcome fear and speak with confidence. Deliver powerful presentations and connect with your audience 
+                        effectively.
+                    </p>
+                </div>
+
+                <!-- Course 19 -->
+                <div class="course-card">
+                    <h3>🧘 Mindfulness & Stress Management</h3>
+                    <p>
+                        Learn meditation, breathing techniques, and mental wellness. Improve your mental health and overall 
+                        well-being.
+                    </p>
+                </div>
+
+                <!-- Course 20 -->
+                <div class="course-card">
+                    <h3>⏰ Time Management & Productivity</h3>
+                    <p>
+                        Build habits and systems to get more done. Master techniques to maximize productivity and achieve your 
+                        goals.
+                    </p>
+                </div>
+
+                <!-- Language Learning -->
+                <!-- Course 21 -->
+                <div class="course-card">
+                    <h3>🏢 English for Professionals</h3>
+                    <p>
+                        Master business communication, writing, and presentations. Advance your career with professional English 
+                        skills.
+                    </p>
+                </div>
+
+                <!-- Course 22 -->
+                <div class="course-card">
+                    <h3>🇪🇸 Spanish for Beginners</h3>
+                    <p>
+                        Learn core vocabulary, grammar, and conversational skills. Start speaking Spanish and connect with millions 
+                        of speakers.
+                    </p>
+                </div>
+            </div>
+        </section>
+
+        <!-- CONTACT SECTION -->
+        <section id="contact">
+            <h2>Contact Us</h2>
+            <div class="contact-container">
+                <div class="success-message" id="successMessage">
+                    ✓ Thank you! Your message has been sent successfully. We'll get back to you soon!
+                </div>
+                <form id="contactForm" onsubmit="submitForm(event)">
+                    <!-- Name Field -->
+                    <div class="form-group">
+                        <label for="name">Full Name:</label>
+                        <input type="text" id="name" name="name" placeholder="Enter your full name">
+                        <div class="error-message" id="nameError"></div>
+                    </div>
+
+                    <!-- Email Field -->
+                    <div class="form-group">
+                        <label for="email">Email Address:</label>
+                        <input type="email" id="email" name="email" placeholder="Enter your email address">
+                        <div class="error-message" id="emailError"></div>
+                    </div>
+
+                    <!-- Message Field -->
+                    <div class="form-group">
+                        <label for="message">Message:</label>
+                        <textarea id="message" name="message" placeholder="Enter your message..."></textarea>
+                        <div class="error-message" id="messageError"></div>
+                    </div>
+
+                    <!-- Submit Button -->
+                    <button type="submit" class="submit-btn">Send Message</button>
+                </form>
+            </div>
+        </section>
+    </main>
+
+    <!-- ========================================
+         FOOTER
+         ======================================== -->
+    <footer>
+        <p>&copy; 2026 Greenfield Academy. All rights reserved.</p>
+        <p>📍 Old Bank Street, Akkupalli Village & Post, Vajarupukotturu Mandal, Srikakulam District, Andhra Pradesh</p>
+        <p>📞 +91 93904 43638 | 📧 mosasaikamal@gmail.com</p>
+    </footer>
+
+    <!-- ========================================
+         JAVASCRIPT
+         ======================================== -->
+    <script>
+        // ========================================
+        // 1. SECTION NAVIGATION
+        // ========================================
+        
+        /**
+         * Show/Hide sections based on user selection
+         * This function hides all sections and shows only the selected one
+         * @param {string} sectionId - The ID of the section to display
+         */
+        function showSection(sectionId) {
+            // Get all sections
+            const sections = document.querySelectorAll('section');
+            
+            // Hide all sections
+            sections.forEach(section => {
+                section.classList.remove('active');
+            });
+            
+            // Show the selected section
+            const selectedSection = document.getElementById(sectionId);
+            if (selectedSection) {
+                selectedSection.classList.add('active');
+            }
+            
+            // Close mobile menu if open
+            const navMenu = document.getElementById('navMenu');
+            navMenu.classList.remove('show');
+            
+            // Scroll to top
+            window.scrollTo(0, 0);
+        }
+
+        // ========================================
+        // 2. MOBILE MENU TOGGLE
+        // ========================================
+        
+        /**
+         * Toggle mobile navigation menu
+         * Shows/hides the menu on mobile devices when the hamburger button is clicked
+         */
+        const menuToggle = document.getElementById('menuToggle');
+        const navMenu = document.getElementById('navMenu');
+
+        menuToggle.addEventListener('click', function() {
+            navMenu.classList.toggle('show');
+        });
+
+        // ========================================
+        // 3. FORM VALIDATION
+        // ========================================
+        
+        /**
+         * Validate email format
+         * Checks if the email follows a valid email pattern
+         * @param {string} email - The email address to validate
+         * @returns {boolean} - True if email is valid, false otherwise
+         */
+        function isValidEmail(email) {
+            // Email validation regex pattern
+            const emailPattern = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
+            return emailPattern.test(email);
+        }
+
+        /**
+         * Clear all error messages from the form
+         * Resets error display for all form fields
+         */
+        function clearErrors() {
+            const errorMessages = document.querySelectorAll('.error-message');
+            errorMessages.forEach(msg => {
+                msg.style.display = 'none';
+                msg.textContent = '';
+            });
+        }
+
+        /**
+         * Display an error message for a specific field
+         * @param {string} fieldName - The name of the form field (e.g., 'name', 'email')
+         * @param {string} message - The error message to display
+         */
+        function showError(fieldName, message) {
+            const errorElement = document.getElementById(fieldName + 'Error');
+            if (errorElement) {
+                errorElement.textContent = message;
+                errorElement.style.display = 'block';
+            }
+        }
+
+        /**
+         * Validate the entire contact form
+         * Checks that all fields are filled and email is valid
+         * @returns {boolean} - True if all validations pass, false otherwise
+         */
+        function validateForm() {
+            clearErrors();
+            
+            // Get form field values
+            const name = document.getElementById('name').value.trim();
+            const email = document.getElementById('email').value.trim();
+            const message = document.getElementById('message').value.trim();
+            
+            let isValid = true;
+            
+            // Validate name field
+            if (name === '') {
+                showError('name', 'Please enter your full name');
+                isValid = false;
+            }
+            
+            // Validate email field
+            if (email === '') {
+                showError('email', 'Please enter your email address');
+                isValid = false;
+            } else if (!isValidEmail(email)) {
+                showError('email', 'Please enter a valid email address');
+                isValid = false;
+            }
+            
+            // Validate message field
+            if (message === '') {
+                showError('message', 'Please enter your message');
+                isValid = false;
+            }
+            
+            return isValid;
+        }
+
+        // ========================================
+        // 4. FORM SUBMISSION
+        // ========================================
+        
+        /**
+         * Handle contact form submission
+         * Validates the form and shows success message if valid
+         * @param {Event} event - The form submission event
+         */
+        function submitForm(event) {
+            // Prevent the default form submission behavior
+            event.preventDefault();
+            
+            // Validate the form
+            if (validateForm()) {
+                // Get form values
+                const name = document.getElementById('name').value;
+                const email = document.getElementById('email').value;
+                const message = document.getElementById('message').value;
+                
+                // Show success message
+                const successMessage = document.getElementById('successMessage');
+                successMessage.style.display = 'block';
+                
+                // Log form data (in a real application, this would be sent to a server)
+                console.log('Form submitted with the following data:');
+                console.log('Name:', name);
+                console.log('Email:', email);
+                console.log('Message:', message);
+                
+                // Reset the form fields
+                document.getElementById('contactForm').reset();
+                
+                // Hide success message after 5 seconds
+                setTimeout(function() {
+                    successMessage.style.display = 'none';
+                }, 5000);
+            }
+        }
+
+        // ========================================
+        // 5. INTERACTIVE FEATURE
+        // ========================================
+        
+        /**
+         * Display a welcome message
+         * Shows an alert with a welcome message when the "Get Started" button is clicked
+         */
+        function showWelcomeMessage() {
+            alert('🎓 Welcome to Excellence Academy!\n\nWe are excited to have you join us. Explore our courses and learn more about what we offer. If you have any questions, feel free to contact us!');
+        }
+    </script>
+</body>
+</html>
